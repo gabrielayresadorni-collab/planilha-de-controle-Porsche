@@ -1,0 +1,14 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>Porsche Dashboard</title>
+<script src='https://cdn.jsdelivr.net/npm/chart.js'></script>
+<style>body{font-family:Arial;background:#eef3fa;margin:20px}.cards{display:flex;gap:10px}.c{background:#fff;padding:15px;border-radius:8px;flex:1}canvas{background:#fff;margin-top:20px;padding:10px}</style></head>
+<body><h1>Porsche Sales Dashboard</h1><div class='cards'><div class='c'>Receita <h2 id=r></h2></div><div class='c'>Vendas <h2 id=q></h2></div></div><canvas id='ch'></canvas>
+<script>
+fetch('dados.json').then(r=>r.json()).then(d=>{
+let priceKey=Object.keys(d[0]).find(k=>k.toLowerCase().includes('price'));
+let modelKey=Object.keys(d[0]).find(k=>k.toLowerCase().includes('model'));
+let rev=d.reduce((a,b)=>a+(+b[priceKey]||0),0);
+r.textContent='$'+rev.toLocaleString();q.textContent=d.length;
+let m={};d.forEach(x=>m[x[modelKey]]=(m[x[modelKey]]||0)+(+x[priceKey]||0));
+new Chart(ch,{type:'bar',data:{labels:Object.keys(m),datasets:[{label:'Receita',data:Object.values(m)}]}});
+});
+</script></body></html>
